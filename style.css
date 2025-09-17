@@ -1,0 +1,87 @@
+:root {
+    --primary-color: #ff0000;
+    --bg-color: #0b0b0b;
+    --card-bg: #1a1a1a;
+    --text-color: #ffffff;
+    --accent-color: #ff5555;
+    --neon-glow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff5555;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Roboto',sans-serif; background-color:var(--bg-color); color:var(--text-color); overflow-x:hidden; }
+
+header {
+    background-color:rgba(11,11,11,0.9);
+    padding:20px 0;
+    text-align:center;
+    position:sticky; top:0; z-index:100;
+    backdrop-filter:blur(5px);
+    animation: slideDown 1s ease;
+}
+header h1 { color:var(--primary-color); font-size:2.5rem; margin-bottom:10px; text-shadow: var(--neon-glow); }
+nav a { color:var(--text-color); margin:0 15px; text-decoration:none; font-weight:500; transition:color 0.3s; }
+nav a:hover { color:var(--accent-color); }
+
+@keyframes slideDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes pop { 0%{transform:scale(0.8); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+@keyframes float { 0%{transform:translateY(0);} 100%{transform:translateY(-50px);} }
+
+#particles-js { position:absolute; width:100%; height:100%; top:0; left:0; z-index:1; }
+
+.hero {
+    text-align:center; padding:120px 20px; position:relative; z-index:2; overflow:hidden;
+}
+.hero h2 { font-size:3rem; margin-bottom:20px; color:var(--primary-color); animation:pop 1.5s ease forwards; text-shadow: var(--neon-glow);}
+.hero p { font-size:1.2rem; margin-bottom:30px; animation:fadeIn 2s ease forwards; }
+
+button { background-color:var(--primary-color); color:var(--bg-color); border:none; padding:12px 25px; border-radius:5px; font-size:16px; cursor:pointer; transition:0.3s; box-shadow: var(--neon-glow); }
+button:hover { background-color:var(--accent-color); transform: scale(1.05); }
+
+.services { display:flex; flex-wrap:wrap; justify-content:center; padding:60px 20px; position:relative; z-index:2; perspective:1000px; }
+.service {
+    background-color:var(--card-bg); border-radius:20px; margin:15px; padding:40px 20px; width:300px; text-align:center;
+    box-shadow:0 6px 30px rgba(0,0,0,0.5); transition: transform 0.4s, box-shadow 0.4s;
+    cursor:pointer;
+}
+.service:hover { transform: rotateY(10deg) scale(1.08); box-shadow:0 15px 50px rgba(0,0,0,0.7); }
+.service h3 { color:var(--primary-color); margin-bottom:15px; text-shadow: var(--neon-glow);}
+.service i { font-size:50px; color:var(--accent-color); margin-bottom:15px; transition: transform 0.3s; }
+.service:hover i { transform: rotateY(20deg) scale(1.3); }
+
+.contact { padding:100px 20px; text-align:center; background-color:#0f0f0f; position:relative; z-index:2; overflow:hidden; }
+.contact h2 { color:var(--primary-color); margin-bottom:20px; text-shadow: var(--neon-glow);}
+.contact form { max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px; }
+.contact input, .contact textarea { padding:12px; border-radius:5px; border:none; outline:none; font-size:16px; resize:none; background-color:#1a1a1a; color:#fff; }
+.contact input { height:45px; } .contact textarea { height:120px; }
+footer { background-color:#0d0d0d; text-align:center; padding:25px 0; margin-top:40px; font-size:14px; }
+
+.parallax-img { width:120px; position:absolute; z-index:1; opacity:0.08; animation:float 12s infinite alternate ease-in-out; }
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index:200;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  overflow:auto;
+  background-color: rgba(0,0,0,0.8);
+}
+.modal-content {
+  background-color: var(--card-bg);
+  margin:5% auto;
+  padding:20px;
+  border-radius:15px;
+  width:90%;
+  max-width:600px;
+  text-align:center;
+  color:#fff;
+  animation:pop 0.5s ease;
+}
+.modal img { width:100%; border-radius:10px; margin-bottom:15px; }
+.close { color:var(--accent-color); float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+.close:hover { color:var(--primary-color); }
+
+@media(max-width:768px){ .services { flex-direction:column; align-items:center; } }
